@@ -36,6 +36,7 @@ def get_target_array(words):
         if pos_array[i] in target_pos:
             target_array.append(seg_array[i])
     target_array.append(seg_array[1])
+    print(target_array)
     return target_array
 
 

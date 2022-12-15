@@ -1,7 +1,8 @@
 import codecs
 import json
-with open('./spider/json/data.json', encoding='utf-8')as f:
+with open('./spider/json/SG_data.json', encoding='utf-8')as f:
     data = json.load(f)
+    print(data)
 
 def get_profile(name):
     s=''

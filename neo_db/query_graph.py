@@ -1,4 +1,4 @@
-from neo_db.config import graph, CA_LIST, similar_words
+from neo_db.config import graph, CA_LIST, similar_words,CA_LIST2,similar_words2
 from spider.show_profile import get_profile
 import codecs
 import os
@@ -12,6 +12,7 @@ def query(name):
     match(p:Person {Name:'%s'}) -[r]->(n) return p.Name, r.relation, n.Name, p.cate, n.cate" % (name,name)
     )
     data = list(data)
+    print(data)
     return get_json_data(data)
 def get_json_data(data):
     json_data={'data':[],"links":[]}
@@ -32,7 +33,7 @@ def get_json_data(data):
         name_dict[j_array[0]]=count
         count+=1
         data_item['name']=j_array[0]
-        data_item['category']=CA_LIST[j_array[1]]
+        data_item['category']=CA_LIST2[j_array[1]]
         json_data['data'].append(data_item)
     for i in data:
    
@@ -43,7 +44,6 @@ def get_json_data(data):
         link_item['target'] = name_dict[i['n.Name']]
         link_item['value'] = i['r.relation']
         json_data['links'].append(link_item)
-
     return json_data
 # f = codecs.open('./static/test_data.json','w','utf-8')
 # f.write(json.dumps(json_data,  ensure_ascii=False))
@@ -57,13 +57,12 @@ def get_KGQA_answer(array):
            
         data = graph.run(
             "match(p)-[r:%s{relation: '%s'}]->(n:Person{Name:'%s'}) return  p.Name,n.Name,r.relation,p.cate,n.cate" % (
-                similar_words[array[i+1]], similar_words[array[i+1]], name)
+                similar_words2[array[i+1]], similar_words2[array[i+1]], name)
         )
        
         data = list(data)
-        print(data)
         data_array.extend(data)
-        
+        print(data_array)
         print("==="*36)
     with open("./spider/images/"+"%s.jpg" % (str(data_array[-1]['p.Name'])), "rb") as image:
             base64_data = base64.b64encode(image.read())

@@ -96,7 +96,7 @@
                         
                     </ul>
                     <ul class="nav navbar-top-links pull-left">
-                        <h4>基于知识图谱的《红楼梦》人物关系可视化及问答系统</h4>
+                        <h4>基于知识图谱的《三国演义》人物关系可视化及问答系统</h4>
                        
 
 
@@ -158,7 +158,7 @@
                             option = {
                                 // backgroundColor: "white",
                                 title: {
-                                    // text: '红楼梦人物关系图',
+                                    // text: '三国演义人物关系图',
                                     textStyle: {
                                         // color: "white",
                                         fontWeight: "lighter",
@@ -169,7 +169,7 @@
                                 legend: {
                                     x: "center",
                                     show: true,
-                                    data: ["贾家荣国府", "贾家宁国府", "王家", "史家", "薛家", "其他", "林家"]
+                                    data: ["蜀国", "魏国", "吴国", "群雄"]
                                 },
                                 series: [
                                     {
@@ -195,21 +195,21 @@
                                         draggable: true,
                                         roam: true,
                                         categories: [{
-                                            name: '贾家荣国府',
+                                            name: '蜀国',
                                             // itemStyle: {
                                             //     normal: {
                                             //         color: "#009800",
                                             //     }
                                             // }
                                         }, {
-                                            name: '贾家宁国府',
+                                            name: '魏国',
                                             // itemStyle: {
                                             //     normal: {
                                             //         color: "#4592FF",
                                             //     }
                                             // }
                                         }, {
-                                            name: '王家',
+                                            name: '吴国',
                                             // itemStyle: {
                                             //     normal: {
                                             //         color: "#3592F",
@@ -217,14 +217,7 @@
                                             // }
                                         },
                                         {
-                                            name: '史家',
-                                        }, {
-                                            name: '薛家',
-                                        }, {
-                                            name: '其他',
-                                        },
-                                        {
-                                            name: '林家',
+                                            name: '群雄',
                                         }
                                         ],
                                         label: {
@@ -362,7 +355,7 @@
                                         <a href="{{ url_for('get_all_relation') }}">
                                             <i class="fa fa-pie-chart" style="width:24px"></i>
                                             <span class="menu-title">
-                                                <strong>红楼梦人物关系全貌</strong>
+                                                <strong>三国演义人物关系全貌</strong>
                                             </span>
                                             
                                         </a>
@@ -409,7 +402,7 @@
         <!--===================================================-->
         <footer id="footer">
 
-           <p class="pad-lft">Copyright&#0169; 2018 林智敏  &nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;All Rights Reserved </p>
+
 
         </footer>
         <!--===================================================-->

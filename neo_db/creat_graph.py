@@ -1,6 +1,6 @@
 from py2neo import Graph, Node, Relationship,NodeMatch
 from config import graph
-with open("../raw_data/relation.txt",encoding='utf-8') as f:
+with open("../raw_data/三国演义关系.txt",encoding='utf-8') as f:
     for line in f.readlines():
         rela_array=line.strip("\n").split(",")
         print(rela_array)

@@ -1,6 +1,6 @@
 import codecs
 def get_character():
-    f = codecs.open('./raw_data/relation.txt','r','utf-8')
+    f = codecs.open('./raw_data/三国演义关.txt','r','utf-8')
     data = []
     for line in f.readlines():
         array = line.strip("\n").split(",")

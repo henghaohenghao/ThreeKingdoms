@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, jsonify
-from neo_db.query_graph import query,get_KGQA_answer,get_answer_profile
+from neo_db.query_graph import query,get_KGQA_answer,get_answer_profile,get_KGQA_answer2
 from KGQA.ltp import get_target_array
 app = Flask(__name__)
 
@@ -28,12 +28,14 @@ def get_profile():
 @app.route('/KGQA_answer', methods=['GET', 'POST'])
 def KGQA_answer():
     question = request.args.get('name')
-    json_data = get_KGQA_answer(get_target_array(str(question)))
+    # json_data = get_KGQA_answer(get_target_array(str(question)))
+    json_data = get_KGQA_answer2(question)
     return jsonify(json_data)
 @app.route('/search_name', methods=['GET', 'POST'])
 def search_name():
     name = request.args.get('name')
     json_data=query(str(name))
+    print('json_data',json_data)
     return jsonify(json_data)
 
 @app.route('/get_all_relation', methods=['GET', 'POST'])
